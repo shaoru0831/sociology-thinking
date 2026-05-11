@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "LXGW WenKai", serif;
+            background: #999;
+        }
+        .card {
+            width: 1200px;
+            height: 1600px;
+            background: #f5f3f0;
+            margin: 40px auto;
+            padding: 120px 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .card-top {
+            justify-content: flex-start;
+            padding-top: 200px;
+        }
+        .card-center {
+            justify-content: center;
+        }
+        h2 {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #ccc;
+        }
+        p {
+            font-size: 22px;
+            line-height: 2.2;
+            margin-bottom: 28px;
+            letter-spacing: 1px;
+        }
+        .small {
+            font-size: 18px;
+            line-height: 2.2;
+        }
+        .emphasis {
+            font-weight: 600;
+        }
+        blockquote {
+            margin: 48px 0;
+            padding-left: 28px;
+            border-left: 3px solid #999;
+            font-style: italic;
+            color: #444;
+        }
+        ul {
+            list-style: none;
+            margin: 40px 0;
+        }
+        ul li {
+            font-size: 22px;
+            line-height: 2.4;
+            letter-spacing: 1px;
+        }
+        .highlight {
+            background-color: rgba(0, 0, 0, 0.07);
+            padding: 4px 2px;
+        }
+        .subtle {
+            color: #888;
+            font-size: 16px;
+            letter-spacing: 2px;
+        }
+        .card-number {
+            position: absolute;
+            top: 80px;
+            left: 140px;
+            font-size: 14px;
+            color: #bbb;
+            letter-spacing: 2px;
+        }
+        .concept-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 18px;
+        }
+        .concept-table th,
+        .concept-table td {
+            padding: 18px 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+            line-height: 1.8;
+        }
+        .concept-table th {
+            font-weight: 400;
+            color: #666;
+            white-space: nowrap;
+        }
+        .concept-table thead th {
+            font-size: 14px;
+            letter-spacing: 1px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+        .thinker-block {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 48px;
+        }
+        .thinker-name {
+            font-size: 20px;
+            letter-spacing: 3px;
+            display: block;
+            margin-bottom: 14px;
+        }
+        .thinker-line {
+            display: block;
+            width: 28px;
+            height: 1px;
+            background: #1a1a1a;
+        }
+        .endnote-img {
+            width: 100%;
+            margin-top: 60px;
+        }
+        .image-caption {
+            font-size: 14px;
+            color: #999;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Card 1: 标题 -->
+<section class="card card-center" id="card-1">
+    <span class="card-number">vol. 1</span>
+    <p class="highlight" style="font-size: 28px; letter-spacing: 3px; line-height: 2;">世界上只有你和我两个人，我们约定"不互相伤害"</p>
+</section>
+
+<!-- Card 2: 困境 -->
+<section class="card card-top" id="card-2">
+    <span class="card-number">vol. 1</span>
+    <p>问题来了：</p>
+    <ul>
+        <li>你怎么确认我不会背叛？</li>
+        <li>我怎么确认你不会背叛？</li>
+        <li>如果我们都不确定对方会守约，那理性的选择就是先下手为强</li>
+        <li>于是约定从一开始就不可能成立</li>
+    </ul>
+    <p style="margin-top: 60px;">这就是霍布斯的困境，也是囚徒困境的逻辑。</p>
+    <p><span class="emphasis">在纯粹的二人关系中，合作是不稳定的。</span></p>
+    <p style="margin-top: 40px; color: #666;">但现实中，几十亿人居然能在绝大多数时候和平共处。这件事不是理所当然的，而是需要解释的。</p>
+</section>
+
+<!-- Card 3: 现代例子 -->
+<section class="card card-center" id="card-3">
+    <span class="card-number">vol. 1</span>
+    <ul>
+        <li>凌晨三点，空无一人的路口，你等红灯。</li>
+        <li style="margin-top: 20px;">电梯里只有你和一个陌生人。你们都面朝门，盯着楼层数字。</li>
+        <li style="margin-top: 20px;">空旷的图书馆，没有任何标识，你压低了声音。</li>
+        <li style="margin-top: 20px;">手机在会议中响了。没人看你，但你脸红了。</li>
+    </ul>
+    <p style="margin-top: 80px;"><span class="emphasis">没有人在强迫你。没有人在看你。<br>但你感到有什么东西在看着你。</span></p>
+</section>
+
+<!-- Card 4: 第三者审级 -->
+<section class="card card-top" id="card-4">
+    <span class="card-number">vol. 1</span>
+    <h2>第三者的审级</h2>
+    <p class="small">纯粹理性的个体之间无法自发产生秩序——囚徒困境已经证明了这一点。必须有一个"外部"的东西介入。</p>
+    <p class="small">大沢真幸（Ōsawa Masachi）将这个"外部"命名为<span class="emphasis">第三者の審級</span>：</p>
+    <blockquote><p class="small">两人之间的秩序之所以可能，不是因为两人之间的互动本身，而是因为有一个不在场的第三方在"担保"这个秩序。</p></blockquote>
+    <p class="small">那个空无一人的路口，让你停下来的不是红灯本身——而是你预设了一个"看着你"的东西。那个东西不是任何具体的人，不是摄像头，不是警察。它是一个<span class="emphasis">位置</span>。</p>
+    <p class="small">这个位置可以被不同的东西占据：神、天皇、国家、法律、科学——但位置本身必须在那里。</p>
+</section>
+
+<!-- Card 5: 核心特征 -->
+<section class="card card-center" id="card-5">
+    <span class="card-number">vol. 1</span>
+    <h2>核心特征</h2>
+    <table class="concept-table">
+        <tbody>
+            <tr>
+                <th>超越性</th>
+                <td>不是互动中的任何一方，而是"在场之外"的位置</td>
+            </tr>
+            <tr>
+                <th>空位性</th>
+                <td>它本身是一个结构性的空位，可以被不同事物占据</td>
+            </tr>
+            <tr>
+                <th>不可见性</th>
+                <td>日常生活中我们感受不到它，但它无处不在地运作</td>
+            </tr>
+            <tr>
+                <th>赋予现实感</th>
+                <td>没有它，共同体中的人无法确认"这是真的"、"这是对的"</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Card 6: 涂尔干 -->
+<section class="card card-top" id="card-6">
+    <span class="card-number">vol. 1</span>
+    <div class="thinker-block">
+        <div>
+            <span class="thinker-name">涂尔干</span>
+            <span class="thinker-line"></span>
+        </div>
+        <div>
+            <p class="small">涂尔干在《宗教生活的基本形式》（1912）中提出：所有宗教的根本结构不是"超自然"，而是<span class="emphasis">圣与俗的二分</span>。</p>
+            <blockquote><p class="small">当原始部落崇拜图腾时，他们崇拜的其实是社会本身。</p></blockquote>
+            <p class="small">图腾不是任何个人的东西——它外在于每一个人；但图腾又内在于每一个人——每个人都感到对它有义务。它被"隔离"和"禁止"，这种禁忌感产生凝聚力。</p>
+            <p class="small"><span class="emphasis">涂尔干的公式</span>：神圣物 = 社会对自身的集体表象。宗教仪式 = 社会重新确认自身存在的过程。</p>
+        </div>
+    </div>
+</section>
+
+<!-- Card 7: 拉康 -->
+<section class="card card-top" id="card-7">
+    <span class="card-number">vol. 1</span>
+    <div class="thinker-block">
+        <div>
+            <span class="thinker-name">拉康</span>
+            <span class="thinker-line"></span>
+        </div>
+        <div>
+            <p class="small">大他者（Grand Autre）= 象征秩序的整体：语言、法律、社会规则、文化代码的总和。</p>
+            <p class="small">它不是某个具体的人，而是整个符号系统——在你出生之前就已经存在，你进入语言的那一刻，就已经被它所构成。</p>
+            <p class="small">核心悖论：大他者其实并不完整——它有一个根本性的缺失。拉康说"大他者不存在"。但社会秩序的运转要求我们<span class="emphasis">表现得好像它存在</span>。</p>
+            <blockquote><p class="small">没有人真的"看过"法律本身。法律是写在纸上的字。但我们所有人都表现得好像有一个全知全能的审视者在看着我们遵守规则。</p></blockquote>
+        </div>
+    </div>
+</section>
+
+<!-- Card 8: 为什么值得重视 -->
+<section class="card card-top" id="card-8">
+    <span class="card-number">vol. 1</span>
+    <h2>为什么这个概念值得重视？</h2>
+    <p class="small"><span class="emphasis">1. 秩序为什么能存在（创生问题）</span></p>
+    <p class="small">纯粹理性的个体之间无法自发产生秩序。必须有一个"外部"的东西介入。第三者审级就是那个"外部"。</p>
+    <p class="small" style="margin-top: 40px;"><span class="emphasis">2. 秩序为什么会崩塌（危机问题）</span></p>
+    <p class="small">革命不是因为人们吃不饱饭，而是因为占据第三审级位置的那个东西失去了可信度。</p>
+    <p class="small" style="margin-top: 40px;"><span class="emphasis">3. 我们当下的困境（现代性问题）</span></p>
+    <p class="small">如果上帝死了、国家合法性被质疑、法律被视为权力工具——第三审级的位置空了——那社会秩序靠什么维系？</p>
+</section>
+
+<!-- Card 9: 尾声 -->
+<section class="card card-center" id="card-9">
+    <span class="card-number">vol. 1</span>
+    <p><span class="highlight" style="font-size: 24px;">世界上只有你和我两个人。我们约定"好好爱护彼此"</span></p>
+    <p style="margin-top: 20px;"><span class="highlight" style="font-size: 24px;">也许相爱本身不够吗</span></p>
+    <img class="endnote-img" src="配图/不相称的婚姻.jpeg" alt="不相称的婚姻">
+    <p class="image-caption">瓦西里·普基廖夫《不相称的婚姻》，1862</p>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>猪根的社会学思考</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", "Songti SC", serif;
+            background: #f5f3f0;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Header */
+        header {
+            padding: 40px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-name {
+            font-size: 14px;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        .site-name-en {
+            font-family: "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Hero */
+        .hero {
+            height: 80vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 60px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.35;
+            filter: grayscale(30%);
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+
+        .hero-title {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(28px, 5vw, 48px);
+            font-weight: 300;
+            letter-spacing: 8px;
+            text-align: center;
+        }
+
+        /* Divider */
+        .divider {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            border: none;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        /* Issue List */
+        .issue-section {
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 0 60px;
+        }
+
+        .issue-section-label {
+            font-family: "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            color: #666;
+        }
+
+        .issue-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            align-items: baseline;
+            padding: 36px 0;
+            border-bottom: 1px solid #ddd;
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.2s;
+        }
+
+        .issue-item:first-of-type {
+            border-top: 1px solid #ddd;
+        }
+
+        .issue-item:hover {
+            opacity: 0.6;
+        }
+
+        .issue-vol {
+            font-family: "Helvetica Neue", Helvetica, sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #666;
+        }
+
+        .issue-title {
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .issue-arrow {
+            font-size: 20px;
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            max-width: 1000px;
+            margin: 120px auto 60px;
+            padding: 40px 60px 0;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-desc {
+            font-size: 13px;
+            line-height: 2;
+            color: #666;
+            max-width: 500px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 24px 24px;
+            }
+            .hero {
+                padding: 0 24px;
+                height: 50vh;
+            }
+            .issue-section {
+                padding: 0 24px;
+            }
+            .issue-item {
+                grid-template-columns: 60px 1fr auto;
+            }
+            footer {
+                padding: 40px 24px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div>
+        <div class="site-name">猪根的社会学思考</div>
+        <div class="site-name-en">SOCIOLOGY, PLAYFULLY</div>
+    </div>
+</header>
+
+<section class="hero">
+    <img class="hero-bg" src="配图/封面1.jpg" alt="">
+    <h1 class="hero-title">猪根的社会学思考</h1>
+</section>
+
+<hr class="divider">
+
+<section class="issue-section">
+    <div class="issue-section-label">Issues</div>
+
+    <a class="issue-item" href="vol1.html">
+        <span class="issue-vol">vol. 1</span>
+        <span class="issue-title">世界上只有你和我两个人。我们约定"不互相伤害"</span>
+        <span class="issue-arrow">→</span>
+    </a>
+
+    <!-- future volumes -->
+
+</section>
+
+<footer>
+    <p class="footer-desc">
+        这里研究社会学里好玩的概念。<br>
+        不是教科书，是一个人的思考记录。
+    </p>
+</footer>
+
+</body>
+</html>
