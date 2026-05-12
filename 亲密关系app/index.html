@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="亲密关系">
+    <title>亲密关系 · 5天学习计划</title>
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "LXGW WenKai", -apple-system, sans-serif;
+            background: #faf9f7;
+            color: #1a1a1a;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+        .container { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+
+        /* Header */
+        .header {
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: 3px;
+        }
+        .header p {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        /* Progress */
+        .progress-bar {
+            margin: 20px 0 40px;
+            height: 3px;
+            background: #e8e5e0;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #1a1a1a;
+            transition: width 0.3s;
+        }
+
+        /* Day Cards */
+        .day-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 28px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .day-card:active {
+            transform: scale(0.98);
+        }
+        .day-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .day-label {
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 2px;
+        }
+        .day-status {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
+            background: #f0eeeb;
+            color: #888;
+        }
+        .day-status.done {
+            background: #e8f5e9;
+            color: #4a7;
+        }
+        .day-title {
+            font-size: 17px;
+            font-weight: 400;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .day-question {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Day Detail Page */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .back-btn {
+            display: inline-block;
+            padding: 16px 0;
+            font-size: 13px;
+            color: #888;
+            text-decoration: none;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .detail-header {
+            padding: 20px 0 32px;
+        }
+        .detail-header h2 {
+            font-size: 20px;
+            font-weight: 400;
+            letter-spacing: 2px;
+        }
+        .detail-header .subtitle {
+            margin-top: 8px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        /* Reading List */
+        .reading-section {
+            margin-bottom: 32px;
+        }
+        .reading-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #999;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .reading-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f0eeeb;
+            cursor: pointer;
+            gap: 12px;
+        }
+        .reading-item:last-child { border-bottom: none; }
+        .reading-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid #ccc;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .reading-check.checked {
+            background: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+        .reading-check.checked::after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+        }
+        .reading-info { flex: 1; }
+        .reading-title {
+            font-size: 15px;
+            letter-spacing: 0.5px;
+        }
+        .reading-tag {
+            font-size: 11px;
+            color: #999;
+            margin-top: 3px;
+        }
+        .reading-arrow {
+            color: #ccc;
+            font-size: 16px;
+        }
+
+        /* Article Page */
+        .article-body {
+            padding: 20px 0 80px;
+            font-size: 15px;
+            line-height: 2.2;
+            letter-spacing: 0.3px;
+            word-wrap: break-word;
+            color: #333;
+        }
+        .article-body.plain {
+            white-space: pre-wrap;
+        }
+        .article-body p {
+            margin-bottom: 20px;
+        }
+        .article-body h3 {
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+        }
+        .article-body hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 36px 0;
+        }
+        .article-body mark {
+            background: rgba(0, 0, 0, 0.06);
+            padding: 2px 4px;
+            border-radius: 2px;
+            color: inherit;
+        }
+        .article-body .note {
+            font-size: 13px;
+            color: #888;
+            border-left: 2px solid #ddd;
+            padding-left: 12px;
+            margin-bottom: 28px;
+        }
+        .article-body strong {
+            font-weight: 500;
+        }
+        .article-body em {
+            font-style: italic;
+            color: #555;
+        }
+
+        /* Mark as done */
+        .done-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 32px 0;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+        .done-btn:active { opacity: 0.8; }
+
+        @media (max-width: 400px) {
+            .day-title { font-size: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Page: Home -->
+<div class="page active" id="page-home">
+<div class="container">
+    <div class="header">
+        <h1>亲密关系</h1>
+        <p>依恋理论 · 5天学习计划</p>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+    <div id="day-list"></div>
+</div>
+</div>
+
+<!-- Page: Day Detail -->
+<div class="page" id="page-day">
+<div class="container">
+    <a class="back-btn" onclick="showPage('home')">← 返回</a>
+    <div class="detail-header">
+        <h2 id="day-detail-title"></h2>
+        <p class="subtitle" id="day-detail-question"></p>
+    </div>
+    <div id="day-readings"></div>
+    <button class="done-btn" id="day-done-btn" onclick="markDayDone()">标记今天完成</button>
+</div>
+</div>
+
+<!-- Page: Article -->
+<div class="page" id="page-article">
+<div class="container">
+    <a class="back-btn" id="article-back">← 返回</a>
+    <div class="detail-header">
+        <h2 id="article-title"></h2>
+    </div>
+    <div class="article-body" id="article-body">加载中...</div>
+</div>
+</div>
+
+<script src="highlighted-data.js"></script>
+<script src="texts-data.js"></script>
+<script>
+const DATA = {
+    days: [
+        {
+            title: "地基——依恋理论是什么",
+            question: "依恋本能从哪来？四种类型怎么形成的？",
+            readings: [
+                { id: "1", title: "《心理治疗中的依恋》精讲.01", tag: "精读" },
+                { id: "2", title: "心理治疗中的依恋精讲.02", tag: "精读" },
+                { id: "3", title: "心理治疗中的依恋精讲.03", tag: "精读" },
+                { id: "6", title: "心理治疗中的依恋精讲.04", tag: "精读" }
+            ]
+        },
+        {
+            title: "依恋类型的内心世界",
+            question: "回避型/矛盾型内心在经历什么？\"需要一个人\"到底是什么需要？",
+            readings: [
+                { id: "34", title: "关系的奥秘：深度理解不同依恋类型的内心世界", tag: "精读" },
+                { id: "22", title: "为什么每个人的心里都需要一个人", tag: "精读" },
+                { id: "15", title: "什么是自体客体，为什么我们毕生都需要它？", tag: "指导阅读" }
+            ]
+        },
+        {
+            title: "亲密关系的运作机制",
+            question: "吸引力从哪来？什么是真匹配、什么是假匹配？",
+            readings: [
+                { id: "40", title: "亲密关系里的模式是如何形成的", tag: "精读" },
+                { id: "19", title: "理解亲密关系的复杂性", tag: "精读" },
+                { id: "36", title: "如何理解亲密关系中的匹配性", tag: "指导阅读" },
+                { id: "57", title: "亲密关系里的虚假匹配与饱含诱惑的深情", tag: "延伸阅读" }
+            ]
+        },
+        {
+            title: "破裂、修复与终结",
+            question: "关系为什么会坏掉？什么决定了能不能修好？",
+            readings: [
+                { id: "46", title: "微观视角：亲密关系中的破裂和修复", tag: "精读" },
+                { id: "41", title: "受伤与修复——关系中的自我更迭", tag: "精读" },
+                { id: "53", title: "一段关系是因何终结的", tag: "指导阅读" },
+                { id: "32", title: "从相爱到分离：我们每个人的情感史诗", tag: "延伸阅读" }
+            ]
+        },
+        {
+            title: "建构安全——走向安全型依恋",
+            question: "不安全依恋能改变吗？心智化能力如何培养？",
+            readings: [
+                { id: "28", title: "如何建构自己的安全基地", tag: "精读" },
+                { id: "10", title: "心智化是什么？对我们的生活有什么影响？", tag: "精读" },
+                { id: "20", title: "心智化的意义和深远影响", tag: "指导阅读" },
+                { id: "50", title: "如何构建一个“足够好的自己”", tag: "指导阅读" },
+                { id: "18", title: "不含诱惑的深情，不含敌意的坚决", tag: "延伸阅读" }
+            ]
+        }
+    ]
+};
+
+let state = JSON.parse(localStorage.getItem('intimate-study') || '{}');
+if (!state.daysCompleted) state.daysCompleted = [];
+if (!state.readingsChecked) state.readingsChecked = [];
+let currentDay = 0;
+
+function save() { localStorage.setItem('intimate-study', JSON.stringify(state)); }
+
+function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo(0, 0);
+}
+
+function renderHome() {
+    const list = document.getElementById('day-list');
+    list.innerHTML = '';
+    DATA.days.forEach((day, i) => {
+        const done = state.daysCompleted.includes(i);
+        list.innerHTML += `
+            <div class="day-card" onclick="openDay(${i})">
+                <div class="day-card-header">
+                    <span class="day-label">DAY ${i + 1}</span>
+                    <span class="day-status ${done ? 'done' : ''}">${done ? '已完成' : '未开始'}</span>
+                </div>
+                <div class="day-title">${day.title}</div>
+                <div class="day-question">${day.question}</div>
+            </div>
+        `;
+    });
+    const pct = (state.daysCompleted.length / 5) * 100;
+    document.getElementById('progress').style.width = pct + '%';
+}
+
+function openDay(i) {
+    currentDay = i;
+    const day = DATA.days[i];
+    document.getElementById('day-detail-title').textContent = `Day ${i+1}：${day.title}`;
+    document.getElementById('day-detail-question').textContent = day.question;
+
+    const container = document.getElementById('day-readings');
+    let html = '';
+    const sections = { '精读': [], '指导阅读': [], '延伸阅读': [] };
+    day.readings.forEach(r => { (sections[r.tag] || sections['延伸阅读']).push(r); });
+
+    for (const [label, items] of Object.entries(sections)) {
+        if (items.length === 0) continue;
+        html += `<div class="reading-section"><div class="reading-label">${label}</div>`;
+        items.forEach(r => {
+            const checked = state.readingsChecked.includes(r.id);
+            html += `
+                <div class="reading-item">
+                    <div class="reading-check ${checked ? 'checked' : ''}" onclick="event.stopPropagation(); toggleReading('${r.id}', this)"></div>
+                    <div class="reading-info" onclick="openArticle('${r.id}', '${r.title.replace(/'/g, "\\'")}')">
+                        <div class="reading-title">${r.title}</div>
+                        <div class="reading-tag">${r.tag}</div>
+                    </div>
+                    <span class="reading-arrow" onclick="openArticle('${r.id}', '${r.title.replace(/'/g, "\\'")}')">→</span>
+                </div>
+            `;
+        });
+        html += '</div>';
+    }
+    container.innerHTML = html;
+
+    const btn = document.getElementById('day-done-btn');
+    if (state.daysCompleted.includes(i)) {
+        btn.textContent = '已完成 ✓';
+        btn.style.background = '#4a7';
+    } else {
+        btn.textContent = '标记今天完成';
+        btn.style.background = '#1a1a1a';
+    }
+
+    showPage('day');
+}
+
+function toggleReading(id, el) {
+    if (state.readingsChecked.includes(id)) {
+        state.readingsChecked = state.readingsChecked.filter(x => x !== id);
+        el.classList.remove('checked');
+    } else {
+        state.readingsChecked.push(id);
+        el.classList.add('checked');
+    }
+    save();
+}
+
+function markDayDone() {
+    if (!state.daysCompleted.includes(currentDay)) {
+        state.daysCompleted.push(currentDay);
+    } else {
+        state.daysCompleted = state.daysCompleted.filter(x => x !== currentDay);
+    }
+    save();
+    renderHome();
+    openDay(currentDay);
+}
+
+function openArticle(id, title) {
+    document.getElementById('article-title').textContent = title;
+    document.getElementById('article-back').setAttribute('onclick', `openDay(${currentDay})`);
+    const body = document.getElementById('article-body');
+    body.innerHTML = '加载中...';
+    body.className = 'article-body';
+    showPage('article');
+
+    // Try highlighted version first
+    if (typeof HIGHLIGHTED !== 'undefined' && HIGHLIGHTED[id]) {
+        body.innerHTML = HIGHLIGHTED[id];
+    } else if (typeof TEXTS !== 'undefined' && TEXTS[id]) {
+        body.className = 'article-body plain';
+        body.textContent = TEXTS[id];
+    } else {
+        body.textContent = '文件暂未收录';
+    }
+}
+
+renderHome();
+</script>
+
+</body>
+</html>
